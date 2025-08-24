@@ -1,0 +1,12 @@
+
+{% extends "base.html" %}
+{% block content %}
+<h2>Request 1-on-1 Session</h2>
+<div class="card">
+<form method="post">{% csrf_token %}
+  <label>Subject</label><input name="subject" required style="width:100%"><br><br>
+  <label>Preferred Slots (text)</label><textarea name="preferred_slots" style="width:100%"></textarea><br><br>
+  <button class="btn" type="submit">Send Request</button>
+</form>
+</div>
+{% endblock %}

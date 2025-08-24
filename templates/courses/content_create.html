@@ -1,0 +1,16 @@
+
+{% extends "base.html" %}
+{% block content %}
+<h2>Post New Content</h2>
+<div class="card">
+<form method="post">{% csrf_token %}
+  <label>Course:</label>
+  <select name="course_id">
+    {% for course in courses %}<option value="{{ course.id }}">{{ course }}</option>{% endfor %}
+  </select><br><br>
+  <label>Title:</label><br><input name="title" required style="width:100%"><br><br>
+  <label>Body:</label><br><textarea name="body" rows="6" required style="width:100%"></textarea><br><br>
+  <button class="btn" type="submit">Publish</button>
+</form>
+</div>
+{% endblock %}

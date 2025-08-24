@@ -1,0 +1,37 @@
+
+{% extends "base.html" %}
+{% block content %}
+<h2>Progress — {{ student.user.username }}</h2>
+<div class="grid grid-3">
+  <div class="card">
+    <h3>Attendance</h3>
+    <canvas id="attendChart" height="120"></canvas>
+  </div>
+  <div class="card">
+    <h3>Weekly Logins</h3>
+    <canvas id="loginChart" height="120"></canvas>
+  </div>
+  <div class="card">
+    <h3>Speed Tests</h3>
+    <table class="table">
+      <tr><th>Test</th><th>Score</th><th>When</th></tr>
+      {% for st in speedtests %}<tr><td>{{ st.test_name }}</td><td>{{ st.score }}</td><td>{{ st.taken_at|date:'Y-m-d H:i' }}</td></tr>{% empty %}<tr><td colspan="3">No tests yet.</td></tr>{% endfor %}
+    </table>
+  </div>
+</div>
+<div class="card" style="margin-top:16px">
+  <h3>Suggested Actions</h3>
+  <ul>
+    <li>Encourage {{ student.user.username }} to review Algebra for 30 mins on Tue/Thu.</li>
+    <li>Remind to attend the next remedial session.</li>
+    <li>Check homework completion in Mathematics.</li>
+  </ul>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const att = {{ student.attendance_rate|default:0 }};
+  new Chart(document.getElementById('attendChart'), {type:'doughnut', data:{labels:['Present %','Missed %'], datasets:[{data:[att, Math.max(0,100-att)]}]}, options:{plugins:{legend:{position:'bottom'}}}});
+  new Chart(document.getElementById('loginChart'), {type:'bar', data:{labels:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'], datasets:[{label:'Logins', data:[2,1,3,2,1,0,1]}]}, options:{plugins:{legend:{display:false}}}});
+});
+</script>
+{% endblock %}

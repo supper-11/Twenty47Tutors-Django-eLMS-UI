@@ -1,0 +1,11 @@
+
+{% extends "base.html" %}
+{% block content %}
+<h2>Live Classes</h2>
+<p><a class="btn" href="{% url 'schedule_class' %}">Schedule Class</a> <a class="btn secondary" href="{% url 'request_one_on_one' %}">Request 1-on-1</a></p>
+<div class="card">
+<table class="table"><tr><th>Subject</th><th>Teacher</th><th>Start</th><th>Join</th></tr>
+{% for lc in classes %}<tr><td>{{ lc.subject }}</td><td>{{ lc.teacher.user.username }}</td><td>{{ lc.start_at|date:'Y-m-d H:i' }}</td><td><a class="btn" href="{{ lc.join_url }}">Join</a></td></tr>{% empty %}<tr><td colspan=4>No sessions.</td></tr>{% endfor %}
+</table>
+</div>
+{% endblock %}

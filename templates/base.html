@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Twenty47Tutors eLMS</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">T47</span>
+      <span class="brand-name">Twenty47Tutors</span>
+    </div>
+    <nav class="nav-links">
+      <a href="/dashboard/">Dashboard</a>
+      <a href="/parents/dashboard/">Parents</a>
+      <a href="/courses/">Courses</a>
+      <a href="/sessions/">Live</a>
+      <a href="/speedtests/">Speed Tests</a>
+    </nav>
+    <div class="actions">
+      <button class="icon-btn" title="Notifications">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 22a2.5 2.5 0 0 0 2.45-2H9.55A2.5 2.5 0 0 0 12 22Zm6-6V11a6 6 0 1 0-12 0v5l-2 2v1h16v-1l-2-2Z" stroke="currentColor" stroke-width="1.4" />
+        </svg>
+      </button>
+      <div class="avatar" title="Profile">{{ request.user.username|default:"G"|slice:":1"|upper }}</div>
+    </div>
+  </header>
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="footer">
+    <div>© {{ now|"date:'Y'" }} Twenty47Tutors — Smart Learning, Anytime.</div>
+    <div>Developed by Twenty47Tutors</div>
+  </footer>
+</body>
+</html>

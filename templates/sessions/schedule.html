@@ -1,0 +1,12 @@
+
+{% extends "base.html" %}
+{% block content %}
+<h2>Schedule Live Class</h2>
+<div class="card">
+<form method="post">{% csrf_token %}
+  <label>Subject</label><input name="subject" required style="width:100%"><br><br>
+  <label>Join URL (Zoom/Meet)</label><input name="join_url" required style="width:100%"><br><br>
+  <button class="btn" type="submit">Create</button>
+</form>
+</div>
+{% endblock %}

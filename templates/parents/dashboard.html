@@ -1,0 +1,21 @@
+
+{% extends "base.html" %}
+{% block content %}
+<h2>Parent Dashboard</h2>
+<div class="grid grid-3">
+  {% for row in items %}
+  <div class="card">
+    <h3>{{ row.student.user.username }} — {{ row.student.grade }}</h3>
+    <p>Attendance</p>
+    <div class="progress"><div style="width: {{ row.student.attendance_rate }}%"></div></div>
+    <p style="margin-top:8px">Latest Speed Tests:</p>
+    <ul>
+      {% for st in row.speedtests %}
+        <li>{{ st.test_name }} — {{ st.score }}</li>
+      {% empty %}<li>No recent tests.</li>{% endfor %}
+    </ul>
+    <a class="btn" href="{% url 'student_progress' row.student.id %}">View Details</a>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

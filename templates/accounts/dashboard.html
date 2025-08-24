@@ -1,0 +1,40 @@
+
+{% extends "base.html" %}
+{% block content %}
+<h2>Dashboard</h2>
+<div class="grid grid-3">
+  <div class="card">
+    <h3>New Content</h3>
+    <div class="kpi">{{ latest_content|length }}</div>
+    <div class="progress"><div style="width: {{ latest_content|length|add:'0'|floatformat:0 }}0%"></div></div>
+    <p class="muted">Latest posts from your courses</p>
+  </div>
+  <div class="card">
+    <h3>Live Classes</h3>
+    <div class="kpi">{{ classes|length }}</div>
+    <canvas id="liveChart" height="90"></canvas>
+  </div>
+  <div class="card">
+    <h3>Speed Tests</h3>
+    <div class="kpi">{{ speedtests|length }}</div>
+    <a class="btn" href="/speedtests/">View results</a>
+  </div>
+</div>
+<div class="grid" style="margin-top:16px">
+  <div class="card">
+    <h3>Upcoming Live Classes</h3>
+    <table class="table">
+      <tr><th>Subject</th><th>Teacher</th><th>Start</th><th>Join</th></tr>
+      {% for lc in classes %}
+      <tr><td>{{ lc.subject }}</td><td>{{ lc.teacher.user.username }}</td><td>{{ lc.start_at }}</td><td><a class="btn secondary" href="{{ lc.join_url }}">Join</a></td></tr>
+      {% empty %}<tr><td colspan="4">No sessions yet.</td></tr>{% endfor %}
+    </table>
+  </div>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const el = document.getElementById('liveChart'); if(!el) return;
+  new Chart(el, {type:'bar', data:{labels:[{% for lc in classes %}"{{ lc.start_at|date:'D' }}",{% endfor %}], datasets:[{label:'Sessions',data:[{% for lc in classes %}1,{% endfor %}]}]}, options:{plugins:{legend:{display:false}}}});
+});
+</script>
+{% endblock %}
